@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>PixelVault Store — Indie Game Marketplace</title>
+  <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="style.css"/>
+  <link rel="stylesheet" href="store.css"/>
+</head>
+<body>
+
+<div id="cursor"></div>
+<div id="cursor-trail"></div>
+
+<!-- NAV -->
+<nav>
+  <a href="index.html" class="nav-logo">PIXEL<span>VAULT</span></a>
+  <ul class="nav-links">
+    <li><a href="index.html">Home</a></li>
+    <li><a href="index.html#games">Games</a></li>
+    <li><a href="index.html#about">About</a></li>
+    <li><a href="index.html#devlog">Devlog</a></li>
+    <li><a href="store.html" style="color:var(--yellow)">★ STORE</a></li>
+  </ul>
+  <div class="nav-right">
+    <button class="nav-cta" onclick="window.location='index.html'">HOME</button>
+    <button class="cart-btn" id="cart-toggle">
+      🛒 <span class="cart-badge" id="cart-badge">0</span>
+    </button>
+  </div>
+  <button class="nav-hamburger" id="hamburger" aria-label="Menu">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<!-- MOBILE MENU -->
+<div class="nav-mobile-menu" id="mobile-menu">
+  <a href="index.html">Home</a>
+  <a href="index.html#games">Games</a>
+  <a href="index.html#about">About</a>
+  <a href="store.html" style="color:var(--yellow)">★ Store</a>
+</div>
+
+<!-- CART DRAWER -->
+<div class="cart-drawer" id="cart-drawer">
+  <div class="cart-header">
+    <span class="cart-title">🛒 YOUR CART</span>
+    <button class="cart-close" id="cart-close">✕</button>
+  </div>
+  <div class="cart-items" id="cart-items">
+    <div class="cart-empty" id="cart-empty">
+      <div style="font-size:36px;margin-bottom:16px">🎮</div>
+      <div class="cart-empty-text">Your cart is empty.<br/>Find something to play!</div>
+    </div>
+  </div>
+  <div class="cart-footer" id="cart-footer" style="display:none">
+    <div class="cart-total-row">
+      <span class="cart-total-label">TOTAL</span>
+      <span class="cart-total-val" id="cart-total">$0.00</span>
+    </div>
+    <button class="btn-pixel btn-cyan w-full" id="checkout-btn">CHECKOUT ▶</button>
+    <button class="btn-pixel btn-outline w-full" id="clear-cart-btn" style="margin-top:8px">CLEAR CART</button>
+  </div>
+</div>
+<div class="cart-overlay" id="cart-overlay"></div>
+
+<!-- CHECKOUT MODAL -->
+<div class="checkout-modal" id="checkout-modal">
+  <div class="checkout-backdrop" id="checkout-backdrop"></div>
+  <div class="checkout-window">
+    <div class="checkout-header">
+      <span class="checkout-title">SECURE CHECKOUT</span>
+      <button class="cart-close" id="checkout-close">✕</button>
+    </div>
+    <div class="checkout-body">
+      <!-- Step 1: Order Summary -->
+      <div class="checkout-step" id="step-summary">
+        <div class="checkout-step-label">STEP 1 OF 3 — ORDER SUMMARY</div>
+        <div id="checkout-items-list" class="checkout-items-list"></div>
+        <div class="checkout-total-row">
+          <span>SUBTOTAL</span><span id="co-subtotal">$0.00</span>
+        </div>
+        <div class="checkout-total-row">
+          <span>TAX (8%)</span><span id="co-tax">$0.00</span>
+        </div>
+        <div class="checkout-total-row checkout-grand">
+          <span>TOTAL</span><span id="co-grand">$0.00</span>
+        </div>
+        <button class="btn-pixel btn-cyan w-full" id="step1-next">CONTINUE TO DETAILS ▶</button>
+      </div>
+
+      <!-- Step 2: User Details -->
+      <div class="checkout-step" id="step-details" style="display:none">
+        <div class="checkout-step-label">STEP 2 OF 3 — YOUR DETAILS</div>
+        <div class="co-form">
+          <div class="co-field">
+            <label class="co-label">FULL NAME</label>
+            <input class="co-input" id="co-name" type="text" placeholder="John Doe"/>
+          </div>
+          <div class="co-field">
+            <label class="co-label">EMAIL ADDRESS</label>
+            <input class="co-input" id="co-email" type="email" placeholder="you@email.com"/>
+          </div>
+          <div class="co-field">
+            <label class="co-label">COUNTRY</label>
+            <select class="co-input" id="co-country">
+              <option value="">Select country...</option>
+              <option>United States</option><option>United Kingdom</option>
+              <option>Canada</option><option>Australia</option>
+              <option>Germany</option><option>Japan</option>
+              <option>Philippines</option><option>Other</option>
+            </select>
+          </div>
+        </div>
+        <div style="display:flex;gap:8px;margin-top:8px">
+          <button class="btn-pixel btn-outline w-full" id="step2-back">◀ BACK</button>
+          <button class="btn-pixel btn-cyan w-full" id="step2-next">PAYMENT ▶</button>
+        </div>
+      </div>
+
+      <!-- Step 3: Payment (Stripe) -->
+      <div class="checkout-step" id="step-payment" style="display:none">
+        <div class="checkout-step-label">STEP 3 OF 3 — PAYMENT</div>
+        <div class="stripe-notice">
+          <span style="color:var(--cyan)">🔒</span> Secured by <strong style="color:var(--white)">Stripe</strong>
+        </div>
+        <div class="co-form">
+          <div class="co-field">
+            <label class="co-label">CARD NUMBER</label>
+            <input class="co-input" id="co-card" type="text" placeholder="4242 4242 4242 4242" maxlength="19"/>
+          </div>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px">
+            <div class="co-field">
+              <label class="co-label">EXPIRY</label>
+              <input class="co-input" id="co-expiry" type="text" placeholder="MM/YY" maxlength="5"/>
+            </div>
+            <div class="co-field">
+              <label class="co-label">CVC</label>
+              <input class="co-input" id="co-cvc" type="text" placeholder="123" maxlength="3"/>
+            </div>
+          </div>
+          <div class="co-field">
+            <label class="co-label">NAME ON CARD</label>
+            <input class="co-input" id="co-cardname" type="text" placeholder="John Doe"/>
+          </div>
+        </div>
+        <p class="co-stripe-note">⚠ This is a demo. No real charges are made. To enable real payments, connect your Stripe publishable key in store.js.</p>
+        <div style="display:flex;gap:8px;margin-top:16px">
+          <button class="btn-pixel btn-outline w-full" id="step3-back">◀ BACK</button>
+          <button class="btn-pixel btn-cyan w-full" id="pay-btn">PAY NOW 🔒</button>
+        </div>
+      </div>
+
+      <!-- Step 4: Success -->
+      <div class="checkout-step" id="step-success" style="display:none;text-align:center">
+        <div style="font-size:48px;margin-bottom:16px">🎉</div>
+        <div class="checkout-title" style="color:var(--green);margin-bottom:12px">PURCHASE COMPLETE!</div>
+        <p style="font-size:14px;color:var(--muted);line-height:1.8;margin-bottom:8px">Your games are on their way to <span id="success-email" style="color:var(--cyan)"></span>.</p>
+        <p style="font-size:13px;color:var(--muted)">Check your inbox for download links and your receipt.</p>
+        <button class="btn-pixel btn-cyan w-full" id="success-close" style="margin-top:28px">BACK TO STORE</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- GAME DETAIL MODAL -->
+<div class="game-detail-modal" id="game-detail-modal">
+  <div class="checkout-backdrop" id="detail-backdrop"></div>
+  <div class="detail-window">
+    <button class="cart-close detail-close" id="detail-close">✕ CLOSE</button>
+    <div class="detail-hero">
+      <img id="detail-img" src="" alt="" class="detail-hero-img"/>
+      <div class="detail-hero-info">
+        <div class="detail-badge-row" id="detail-badges"></div>
+        <div class="detail-title" id="detail-title"></div>
+        <div class="detail-dev" id="detail-dev"></div>
+        <div class="detail-rating-row">
+          <div class="detail-stars" id="detail-stars"></div>
+          <span class="detail-review-count" id="detail-review-count"></span>
+        </div>
+        <p class="detail-desc" id="detail-desc"></p>
+        <div class="detail-meta-grid" id="detail-meta"></div>
+        <div class="detail-price-row">
+          <span class="detail-price" id="detail-price"></span>
+          <button class="btn-pixel btn-cyan" id="detail-buy-btn">ADD TO CART 🛒</button>
+          <button class="btn-pixel btn-outline" id="detail-wish-btn">♡ WISHLIST</button>
+        </div>
+      </div>
+    </div>
+    <!-- Screenshots -->
+    <div class="detail-screenshots" id="detail-screenshots"></div>
+    <!-- Reviews -->
+    <div class="detail-reviews-section">
+      <div class="detail-section-title">PLAYER REVIEWS</div>
+      <div class="reviews-summary" id="reviews-summary"></div>
+      <div class="reviews-list" id="reviews-list"></div>
+      <div class="review-form">
+        <div class="detail-section-title" style="margin-top:32px">WRITE A REVIEW</div>
+        <div class="review-star-select" id="review-star-select">
+          <span>★</span><span>★</span><span>★</span><span>★</span><span>★</span>
+        </div>
+        <textarea class="review-textarea" id="review-text" placeholder="Share your experience..."></textarea>
+        <div style="display:flex;gap:12px;align-items:center">
+          <input class="co-input" id="review-name" type="text" placeholder="Your name" style="max-width:200px"/>
+          <button class="btn-pixel btn-cyan" id="submit-review-btn">POST REVIEW</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- STORE HERO -->
+<section class="store-hero">
+  <div class="store-hero-bg"></div>
+  <div class="store-hero-content">
+    <div class="sec-eyebrow" style="margin-bottom:16px">// INDIE GAME MARKETPLACE</div>
+    <h1 class="store-hero-title"><span style="color:var(--cyan)">PIXEL</span>VAULT<br/><span style="color:var(--pink)">STORE</span></h1>
+    <p class="store-hero-sub">Discover, support, and play indie games from developers around the world. Every purchase goes directly to the creator.</p>
+    <div class="store-search-bar">
+      <span class="search-icon">🔍</span>
+      <input type="text" id="search-input" class="search-input" placeholder="SEARCH GAMES, GENRES, DEVELOPERS..."/>
+      <button class="search-clear" id="search-clear">✕</button>
+    </div>
+  </div>
+</section>
+
+<!-- STORE BODY -->
+<div class="store-body">
+
+  <!-- SIDEBAR FILTERS -->
+  <aside class="store-sidebar">
+    <div class="sidebar-section">
+      <div class="sidebar-title">GENRE</div>
+      <label class="filter-check"><input type="checkbox" data-filter="genre" value="rpg"/> RPG</label>
+      <label class="filter-check"><input type="checkbox" data-filter="genre" value="platformer"/> Platformer</label>
+      <label class="filter-check"><input type="checkbox" data-filter="genre" value="puzzle"/> Puzzle</label>
+      <label class="filter-check"><input type="checkbox" data-filter="genre" value="sim"/> Sim / Strategy</label>
+      <label class="filter-check"><input type="checkbox" data-filter="genre" value="action"/> Action</label>
+      <label class="filter-check"><input type="checkbox" data-filter="genre" value="horror"/> Horror</label>
+    </div>
+    <div class="sidebar-section">
+      <div class="sidebar-title">PRICE</div>
+      <label class="filter-check"><input type="checkbox" data-filter="price" value="free"/> Free</label>
+      <label class="filter-check"><input type="checkbox" data-filter="price" value="under5"/> Under $5</label>
+      <label class="filter-check"><input type="checkbox" data-filter="price" value="under15"/> $5 – $15</label>
+      <label class="filter-check"><input type="checkbox" data-filter="price" value="over15"/> Over $15</label>
+    </div>
+    <div class="sidebar-section">
+      <div class="sidebar-title">RATING</div>
+      <label class="filter-check"><input type="checkbox" data-filter="rating" value="5"/> ★★★★★ Only</label>
+      <label class="filter-check"><input type="checkbox" data-filter="rating" value="4"/> ★★★★☆ & up</label>
+      <label class="filter-check"><input type="checkbox" data-filter="rating" value="3"/> ★★★☆☆ & up</label>
+    </div>
+    <div class="sidebar-section">
+      <div class="sidebar-title">PLATFORM</div>
+      <label class="filter-check"><input type="checkbox" data-filter="platform" value="pc"/> PC</label>
+      <label class="filter-check"><input type="checkbox" data-filter="platform" value="mac"/> Mac</label>
+      <label class="filter-check"><input type="checkbox" data-filter="platform" value="linux"/> Linux</label>
+      <label class="filter-check"><input type="checkbox" data-filter="platform" value="browser"/> Browser</label>
+    </div>
+    <div class="sidebar-section">
+      <div class="sidebar-title">DEVELOPER</div>
+      <label class="filter-check"><input type="checkbox" data-filter="dev" value="pixelvault"/> PixelVault</label>
+      <label class="filter-check"><input type="checkbox" data-filter="dev" value="indie"/> Indie Studios</label>
+    </div>
+    <button class="btn-pixel btn-outline w-full" id="clear-filters-btn" style="margin-top:8px;font-size:7px">CLEAR FILTERS</button>
+  </aside>
+
+  <!-- MAIN CONTENT -->
+  <main class="store-main">
+
+    <!-- Sort + results bar -->
+    <div class="store-toolbar">
+      <div class="results-count" id="results-count">Showing 16 games</div>
+      <div class="sort-row">
+        <label class="sort-label">SORT BY</label>
+        <select class="sort-select" id="sort-select">
+          <option value="featured">Featured</option>
+          <option value="newest">Newest</option>
+          <option value="price-asc">Price: Low → High</option>
+          <option value="price-desc">Price: High → Low</option>
+          <option value="rating">Top Rated</option>
+          <option value="name">A → Z</option>
+        </select>
+      </div>
+    </div>
+
+    <!-- Featured banner -->
+    <div class="store-featured-banner" id="featured-banner">
+      <img src="Images/game1_echoes.png" alt="Echoes of the Hollow" class="banner-img"/>
+      <div class="banner-info">
+        <div class="banner-eyebrow">★ GAME OF THE MONTH</div>
+        <div class="banner-title">ECHOES OF THE HOLLOW</div>
+        <div class="banner-desc">A melancholy RPG where memories take physical form. 97% positive reviews.</div>
+        <div class="banner-actions">
+          <button class="btn-pixel btn-cyan" onclick="openDetail(0)">VIEW GAME</button>
+          <span class="banner-price" style="color:var(--green)">$14.99</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Games grid -->
+    <div class="store-grid" id="store-grid"></div>
+
+    <!-- Dev submit section -->
+    <div class="dev-submit-section">
+      <div class="dev-submit-inner">
+        <div class="dev-submit-icon">🚀</div>
+        <div>
+          <div class="dev-submit-title">ARE YOU AN INDIE DEVELOPER?</div>
+          <p class="dev-submit-sub">List your game on PixelVault Store. Reach thousands of players. Keep 85% of every sale.</p>
+        </div>
+        <button class="btn-pixel btn-cyan" id="dev-submit-btn">SUBMIT YOUR GAME ▶</button>
+      </div>
+    </div>
+
+  </main>
+</div>
+
+<!-- DEV SUBMIT MODAL -->
+<div class="checkout-modal" id="dev-modal">
+  <div class="checkout-backdrop" id="dev-backdrop"></div>
+  <div class="checkout-window" style="max-width:520px">
+    <div class="checkout-header">
+      <span class="checkout-title">SUBMIT YOUR GAME</span>
+      <button class="cart-close" id="dev-close">✕</button>
+    </div>
+    <div class="checkout-body">
+      <div id="dev-form-step">
+        <p style="font-size:13px;color:var(--muted);margin-bottom:24px;line-height:1.8">Join the PixelVault marketplace. Fill in your game details and our team will review your submission within 3–5 business days.</p>
+        <div class="co-form">
+          <div class="co-field"><label class="co-label">GAME TITLE</label><input class="co-input" id="dev-title" type="text" placeholder="My Awesome Game"/></div>
+          <div class="co-field"><label class="co-label">DEVELOPER / STUDIO NAME</label><input class="co-input" id="dev-studio" type="text" placeholder="Your Studio"/></div>
+          <div class="co-field"><label class="co-label">CONTACT EMAIL</label><input class="co-input" id="dev-email" type="email" placeholder="dev@yourstudio.com"/></div>
+          <div class="co-field">
+            <label class="co-label">GENRE</label>
+            <select class="co-input" id="dev-genre">
+              <option>RPG</option><option>Platformer</option><option>Puzzle</option>
+              <option>Sim / Strategy</option><option>Action</option><option>Horror</option><option>Other</option>
+            </select>
+          </div>
+          <div class="co-field"><label class="co-label">PRICE (USD)</label><input class="co-input" id="dev-price" type="text" placeholder="9.99 or 0 for free"/></div>
+          <div class="co-field"><label class="co-label">SHORT DESCRIPTION</label><textarea class="review-textarea" id="dev-desc" placeholder="Tell players what makes your game special..." style="height:80px"></textarea></div>
+          <div class="co-field"><label class="co-label">ITCH.IO / STEAM / WEBSITE URL</label><input class="co-input" id="dev-url" type="url" placeholder="https://yourstudio.itch.io/game"/></div>
+        </div>
+        <button class="btn-pixel btn-cyan w-full" id="dev-submit-confirm" style="margin-top:16px">SUBMIT FOR REVIEW ▶</button>
+      </div>
+      <div id="dev-success-step" style="display:none;text-align:center;padding:24px 0">
+        <div style="font-size:48px;margin-bottom:16px">📬</div>
+        <div class="checkout-title" style="color:var(--green);margin-bottom:12px">SUBMISSION RECEIVED!</div>
+        <p style="font-size:14px;color:var(--muted);line-height:1.8">Thanks! We'll review your game and get back to you within 3–5 business days.</p>
+        <button class="btn-pixel btn-cyan w-full" id="dev-done" style="margin-top:24px">CLOSE</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">PIXEL<span>VAULT</span></div>
+  <div class="footer-links">
+    <a href="https://twitter.com" target="_blank" rel="noopener noreferrer">Twitter</a>
+    <a href="https://discord.com" target="_blank" rel="noopener noreferrer">Discord</a>
+    <a href="https://itch.io" target="_blank" rel="noopener noreferrer">Itch.io</a>
+    <a href="https://store.steampowered.com" target="_blank" rel="noopener noreferrer">Steam</a>
+  </div>
+  <div class="footer-copy">© 2026 PIXELVAULT STUDIO — ALL RIGHTS RESERVED</div>
+</footer>
+
+<script src="store.js"></script>
+</body>
+</html>

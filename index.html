@@ -1,0 +1,415 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PIXELVAULT — Indie Game Studio</title>
+  <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div id="cursor"></div>
+<div id="cursor-trail"></div>
+
+<nav>
+  <div class="nav-logo">PIXEL<span>VAULT</span></div>
+  <ul class="nav-links">
+    <li><a href="#games">Games</a></li>
+    <li><a href="#about">About</a></li>
+    <li><a href="#devlog">Devlog</a></li>
+    <li><a href="#newsletter">Newsletter</a></li>
+    <li><a href="store.html" style="color:var(--yellow)">★ STORE</a></li>
+  </ul>
+  <button class="nav-cta">PLAY NOW</button>
+  <button class="nav-hamburger" id="hamburger" aria-label="Menu">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<!-- MOBILE NAV MENU -->
+<div class="nav-mobile-menu" id="mobile-menu">
+  <a href="#games"      id="mn-games">Games</a>
+  <a href="#about"      id="mn-about">About</a>
+  <a href="#devlog"     id="mn-devlog">Devlog</a>
+  <a href="#newsletter" id="mn-news">Newsletter</a>
+  <a href="store.html"  style="color:var(--yellow)">★ STORE</a>
+  <button class="btn-pixel btn-cyan" id="mn-playnow" style="margin-top:8px">▶ PLAY NOW</button>
+</div>
+
+<!-- GAME DEMO MODAL -->
+<div id="game-modal" class="game-modal" aria-hidden="true">
+  <div class="game-modal-backdrop"></div>
+  <div class="game-modal-window">
+    <div class="game-modal-header">
+      <div class="game-modal-title">
+        <span style="color:var(--cyan)">PIXEL</span>RUNNER
+        <span class="game-modal-badge">DEMO</span>
+      </div>
+      <div class="game-modal-controls-hint">← → MOVE &nbsp;|&nbsp; SPACE JUMP &nbsp;|&nbsp; P PAUSE</div>
+      <button class="game-modal-close" id="game-close">✕ CLOSE</button>
+    </div>
+    <div class="game-modal-body">
+      <canvas id="game-canvas" width="640" height="360"></canvas>
+      <div class="game-hud">
+        <div class="hud-item">SCORE <span id="hud-score">0</span></div>
+        <div class="hud-item">HP <span id="hud-hp">♥♥♥</span></div>
+        <div class="hud-item">LEVEL <span id="hud-level">1</span></div>
+      </div>
+      <div class="game-touch-controls">
+        <button class="touch-btn" id="touch-left">◀ LEFT</button>
+        <button class="touch-btn touch-btn-jump" id="touch-jump">▲ JUMP</button>
+        <button class="touch-btn" id="touch-right">RIGHT ▶</button>
+      </div>
+    </div>
+    <div id="game-overlay" class="game-overlay-screen">
+      <div class="game-overlay-title" id="overlay-title">PIXELRUNNER</div>
+      <div class="game-overlay-sub" id="overlay-sub">A PixelVault Mini Demo</div>
+      <button class="btn-pixel btn-cyan" id="overlay-btn" style="margin-top:24px;cursor:none">▶ START GAME</button>
+      <div class="game-overlay-hint" id="overlay-hint">Arrow Keys / WASD to move · Space to jump</div>
+    </div>
+  </div>
+</div>
+<section class="hero">
+  <div class="hero-stars"></div>
+  <div class="hero-grid-bg"></div>
+  <div class="hero-glow-cyan"></div>
+  <div class="hero-glow-pink"></div>
+
+  <div class="hero-badge">▶ NEW RELEASE AVAILABLE</div>
+  <h1>
+    <div class="line1">HANDCRAFTED</div>
+    <div class="line2">PIXEL WORLDS</div>
+    <div class="line3">AWAIT YOU.</div>
+  </h1>
+  <p class="hero-sub">We're a passionate team of six making weird, heartfelt games. No loot boxes. No live service. Just games we'd want to play ourselves.</p>
+  <div class="hero-actions">
+    <button class="btn-pixel btn-cyan" onclick="document.getElementById('games').scrollIntoView({behavior:'smooth'})">BROWSE GAMES</button>
+    <button class="btn-pixel btn-outline" onclick="document.getElementById('about').scrollIntoView({behavior:'smooth'})">OUR STORY</button>
+  </div>
+</section>
+
+<!-- FEATURED GAME -->
+<section class="featured" id="featured">
+  <div class="featured-inner">
+    <div class="featured-screen">
+      <img src="Images/game1_echoes.png" alt="Echoes of the Hollow" class="featured-img" />
+    </div>
+
+    <div class="featured-info">
+      <div class="featured-tag">FEATURED RELEASE</div>
+      <div class="featured-title">ECHOES OF<br>THE HOLLOW</div>
+      <div class="featured-genre">
+        <span class="genre-tag" style="color:var(--cyan);border-color:rgba(0,245,255,0.4)">RPG</span>
+        <span class="genre-tag" style="color:var(--purple);border-color:rgba(155,93,229,0.4)">Exploration</span>
+        <span class="genre-tag" style="color:var(--pink);border-color:rgba(255,45,120,0.4)">Pixel Art</span>
+      </div>
+      <p class="featured-desc">A melancholy adventure through a world where memories take physical form. Uncover the truth of a forgotten kingdom, one echo at a time. 15–20 hours of hand-crafted storytelling.</p>
+      <div class="featured-meta">
+        <div class="meta-item">
+          <div class="meta-label">Released</div>
+          <div class="meta-value">MAR 2026</div>
+        </div>
+        <div class="meta-item">
+          <div class="meta-label">Platform</div>
+          <div class="meta-value">PC · MAC</div>
+        </div>
+        <div class="meta-item">
+          <div class="meta-label">Rating</div>
+          <div class="meta-value" style="color:var(--yellow)">★★★★★</div>
+        </div>
+        <div class="meta-item">
+          <div class="meta-label">Price</div>
+          <div class="meta-value" style="color:var(--green)">$14.99</div>
+        </div>
+      </div>
+      <div class="featured-actions">
+        <button class="btn-pixel btn-cyan">BUY NOW</button>
+        <button class="btn-pixel btn-outline" style="border-color:rgba(155,93,229,0.5);color:var(--purple)">WISHLIST</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- GAMES -->
+<section class="games-section" id="games">
+  <div class="section-header">
+    <div class="sec-eyebrow">// ALL GAMES</div>
+    <div class="sec-title">OUR CATALOG</div>
+  </div>
+  <div class="filter-bar" id="filter-bar">
+    <button class="filter-btn active" data-cat="all">All Games</button>
+    <button class="filter-btn" data-cat="rpg">RPG</button>
+    <button class="filter-btn" data-cat="platformer">Platformer</button>
+    <button class="filter-btn" data-cat="puzzle">Puzzle</button>
+    <button class="filter-btn" data-cat="sim">Sim</button>
+  </div>
+  <div class="games-grid" id="games-grid"></div>
+</section>
+
+<!-- ABOUT -->
+<section class="about-section" id="about">
+  <div class="about-inner">
+
+    <div class="about-hero-text">
+      <div class="sec-eyebrow">// OUR STORY</div>
+      <div class="sec-title" style="margin-bottom:24px">WHO IS<br><span style="color:var(--cyan)">PIXELVAULT?</span></div>
+      <p class="about-body">PixelVault Studio was born in 2021 inside a tiny apartment in Tokyo, fueled by instant noodles and a shared obsession with retro games. What started as a two-person side project quickly grew into a tight-knit team of six passionate developers, artists, and musicians united by one belief: <span style="color:var(--yellow)">games should feel like art.</span></p>
+      <p class="about-body">We don't chase trends. We don't ship unfinished products. Every pixel, every soundtrack note, every line of dialogue is crafted with intention. No microtransactions. No battle passes. Just honest, weird, heartfelt games built for players who still feel things.</p>
+    </div>
+
+    <!-- Stats row -->
+    <div class="about-stats">
+      <div class="about-stat">
+        <div class="about-stat-num" style="color:var(--cyan)">8</div>
+        <div class="about-stat-label">GAMES SHIPPED</div>
+      </div>
+      <div class="about-stat">
+        <div class="about-stat-num" style="color:var(--pink)">6</div>
+        <div class="about-stat-label">TEAM MEMBERS</div>
+      </div>
+      <div class="about-stat">
+        <div class="about-stat-num" style="color:var(--yellow)">4</div>
+        <div class="about-stat-label">AWARDS WON</div>
+      </div>
+      <div class="about-stat">
+        <div class="about-stat-num" style="color:var(--green)">120K</div>
+        <div class="about-stat-label">PLAYERS WORLDWIDE</div>
+      </div>
+    </div>
+
+    <!-- Team -->
+    <div class="about-team-title">
+      <div class="sec-eyebrow">// THE CREW</div>
+    </div>
+    <div class="about-team">
+      <div class="team-card">
+        <div class="team-avatar" style="background:linear-gradient(135deg,#0d1a2e,#1a1a35)">👾</div>
+        <div class="team-name" style="color:var(--cyan)">KENJI</div>
+        <div class="team-role">Lead Dev & Director</div>
+        <div class="team-bio">Architecture nerd turned game designer. Built his first engine at age 14. Still debugging it.</div>
+      </div>
+      <div class="team-card">
+        <div class="team-avatar" style="background:linear-gradient(135deg,#1a0d2e,#13132a)">🎨</div>
+        <div class="team-name" style="color:var(--pink)">YUKI</div>
+        <div class="team-role">Lead Pixel Artist</div>
+        <div class="team-bio">Former animator. Obsessed with colour theory and getting shadows exactly right on 16×16 sprites.</div>
+      </div>
+      <div class="team-card">
+        <div class="team-avatar" style="background:linear-gradient(135deg,#1a1a0d,#0d1a0d)">🎵</div>
+        <div class="team-name" style="color:var(--yellow)">LARS</div>
+        <div class="team-role">Composer & Sound</div>
+        <div class="team-bio">Chiptune musician by night, coffee snob by day. Every soundtrack ships on vinyl.</div>
+      </div>
+      <div class="team-card">
+        <div class="team-avatar" style="background:linear-gradient(135deg,#0d1a1a,#13132a)">✍️</div>
+        <div class="team-name" style="color:var(--purple)">MIRA</div>
+        <div class="team-role">Writer & Narrative</div>
+        <div class="team-bio">Wrote her first fantasy novel at 12. Now she makes you cry in three lines of in-game dialogue.</div>
+      </div>
+      <div class="team-card">
+        <div class="team-avatar" style="background:linear-gradient(135deg,#1a0d0d,#1a1a1a)">🐛</div>
+        <div class="team-name" style="color:var(--green)">SANA</div>
+        <div class="team-role">QA & Community</div>
+        <div class="team-bio">Finds bugs faster than anyone on the team. Also runs our Discord with an iron fist and warm heart.</div>
+      </div>
+      <div class="team-card">
+        <div class="team-avatar" style="background:linear-gradient(135deg,#1a1a35,#0d0d18)">📦</div>
+        <div class="team-name" style="color:var(--cyan)">RIO</div>
+        <div class="team-role">Producer & Marketing</div>
+        <div class="team-bio">Keeps everyone on schedule, on budget, and slightly less stressed. The glue that holds PixelVault together.</div>
+      </div>
+    </div>
+
+    <!-- Values -->
+    <div class="about-values">
+      <div class="value-card">
+        <div class="value-icon">🎮</div>
+        <div class="value-title">PLAYER FIRST</div>
+        <div class="value-desc">Every decision we make starts with one question: does this make the game better for the person playing it?</div>
+      </div>
+      <div class="value-card">
+        <div class="value-icon">🚫</div>
+        <div class="value-title">NO DARK PATTERNS</div>
+        <div class="value-desc">No loot boxes. No FOMO timers. No paywalls. You buy the game once and you get the whole game.</div>
+      </div>
+      <div class="value-card">
+        <div class="value-icon">🌱</div>
+        <div class="value-title">SUSTAINABLE INDIE</div>
+        <div class="value-desc">We grow at a pace that keeps our team healthy, happy, and making games we're proud of for the long haul.</div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- DEVLOG -->
+<section class="devlog-section" id="devlog">
+  <div class="devlog-inner">
+    <div class="sec-eyebrow">// DEVELOPER LOG</div>
+    <div class="sec-title" style="margin-bottom:12px">DEVLOG</div>
+    <p class="about-body" style="margin-bottom:48px;max-width:600px">Behind-the-scenes updates, design decisions, post-mortems, and the occasional rant about pathfinding algorithms.</p>
+
+    <div class="devlog-grid">
+
+      <!-- Featured: Echoes (game1) -->
+      <article class="devlog-card devlog-featured">
+        <div class="devlog-img-wrap">
+          <img src="Images/game1_echoes.png" alt="Echoes of the Hollow" class="devlog-thumb-img" />
+        </div>
+        <div class="devlog-body">
+          <div class="devlog-meta">
+            <span class="devlog-tag" style="color:var(--cyan);border-color:rgba(0,245,255,0.3)">POST-MORTEM</span>
+            <span class="devlog-date">MAY 12, 2026</span>
+          </div>
+          <div class="devlog-title">Echoes of the Hollow: What We Learned Building Our Biggest RPG</div>
+          <p class="devlog-excerpt">After 14 months of development and three complete rewrites of the dialogue system, Echoes shipped to a 97% positive rating. Here's everything that went wrong — and what we'd do differently.</p>
+          <a href="#" class="devlog-read">READ ENTRY ▶</a>
+        </div>
+      </article>
+
+      <!-- Moonleap (game2) -->
+      <article class="devlog-card">
+        <img src="Images/game2_moonleap.png" alt="Moonleap" class="devlog-thumb-img-sm" />
+        <div class="devlog-body">
+          <div class="devlog-meta">
+            <span class="devlog-tag" style="color:var(--purple);border-color:rgba(155,93,229,0.3)">DESIGN</span>
+            <span class="devlog-date">APR 28, 2026</span>
+          </div>
+          <div class="devlog-title">Why We Scrapped Moonleap's Entire Level 3 (Twice)</div>
+          <p class="devlog-excerpt">Level design is brutal. Sometimes you build something technically impressive and it just doesn't feel good. Here's the story of two deleted worlds.</p>
+          <a href="#" class="devlog-read">READ ENTRY ▶</a>
+        </div>
+      </article>
+
+      <!-- Rootbound (game4) -->
+      <article class="devlog-card">
+        <img src="Images/game4_rootbound.png" alt="Rootbound" class="devlog-thumb-img-sm" />
+        <div class="devlog-body">
+          <div class="devlog-meta">
+            <span class="devlog-tag" style="color:var(--green);border-color:rgba(0,230,118,0.3)">TECH</span>
+            <span class="devlog-date">APR 10, 2026</span>
+          </div>
+          <div class="devlog-title">Building Rootbound's Procedural Farm Ecosystem in 30 Days</div>
+          <p class="devlog-excerpt">Procedural generation for a cozy farming sim sounds contradictory — but the results surprised us. A deep dive into our custom biome layering system.</p>
+          <a href="#" class="devlog-read">READ ENTRY ▶</a>
+        </div>
+      </article>
+
+      <!-- Chromatic (game3) -->
+      <article class="devlog-card">
+        <img src="Images/game3_chromatic.png" alt="Chromatic" class="devlog-thumb-img-sm" />
+        <div class="devlog-body">
+          <div class="devlog-meta">
+            <span class="devlog-tag" style="color:var(--yellow);border-color:rgba(255,230,0,0.3)">ART</span>
+            <span class="devlog-date">MAR 22, 2026</span>
+          </div>
+          <div class="devlog-title">Chromatic's Color Engine: Building a Puzzle Around Perception</div>
+          <p class="devlog-excerpt">When the entire game mechanic revolves around colour, you need to rethink how players with colour-blindness experience every single puzzle.</p>
+          <a href="#" class="devlog-read">READ ENTRY ▶</a>
+        </div>
+      </article>
+
+      <!-- Volt Dash (game5) -->
+      <article class="devlog-card">
+        <img src="Images/game5_voltdash.png" alt="Volt Dash" class="devlog-thumb-img-sm" />
+        <div class="devlog-body">
+          <div class="devlog-meta">
+            <span class="devlog-tag" style="color:var(--pink);border-color:rgba(255,45,120,0.3)">AUDIO</span>
+            <span class="devlog-date">MAR 5, 2026</span>
+          </div>
+          <div class="devlog-title">Lars on Writing Volt Dash's Synthwave Soundtrack in One Week</div>
+          <p class="devlog-excerpt">Deadline hell. Energy drinks. A borrowed synthesizer. Lars breaks down how Volt Dash's entire OST was composed in seven days flat.</p>
+          <a href="#" class="devlog-read">READ ENTRY ▶</a>
+        </div>
+      </article>
+
+    </div>
+
+    <div style="text-align:center;margin-top:48px">
+      <a href="#" class="btn-pixel btn-outline" style="display:inline-block;text-decoration:none;padding:14px 32px">VIEW ALL ENTRIES ▶</a>
+    </div>
+  </div>
+</section>
+
+<!-- NEWSLETTER -->
+<section class="newsletter" id="newsletter">
+  <div class="nl-inner">
+
+    <!-- Latest News column -->
+    <div class="nl-news">
+      <div class="sec-eyebrow" style="margin-bottom:20px">// LATEST NEWS</div>
+      <div class="news-list">
+        <div class="news-item">
+          <div class="news-dot" style="background:var(--cyan)"></div>
+          <div>
+            <div class="news-date">MAY 20, 2026</div>
+            <div class="news-headline">Echoes of the Hollow wins <span style="color:var(--yellow)">Best Narrative</span> at the Indie Pixel Awards 2026 🏆</div>
+          </div>
+        </div>
+        <div class="news-item">
+          <div class="news-dot" style="background:var(--pink)"></div>
+          <div>
+            <div class="news-date">MAY 14, 2026</div>
+            <div class="news-headline">Chromatic DLC "Spectrum Pack" — <span style="color:var(--pink)">15 new levels</span> — now live on all platforms.</div>
+          </div>
+        </div>
+        <div class="news-item">
+          <div class="news-dot" style="background:var(--green)"></div>
+          <div>
+            <div class="news-date">MAY 2, 2026</div>
+            <div class="news-headline">PixelVault hits <span style="color:var(--green)">120,000 players</span> worldwide. Thank you, Guild members! 💚</div>
+          </div>
+        </div>
+        <div class="news-item">
+          <div class="news-dot" style="background:var(--yellow)"></div>
+          <div>
+            <div class="news-date">APR 18, 2026</div>
+            <div class="news-headline">Stardrift RPG officially announced. <span style="color:var(--yellow)">Wishlist now</span> on Steam and Itch.io.</div>
+          </div>
+        </div>
+        <div class="news-item">
+          <div class="news-dot" style="background:var(--purple)"></div>
+          <div>
+            <div class="news-date">APR 1, 2026</div>
+            <div class="news-headline">Spring Sale — <span style="color:var(--purple)">up to 40% off</span> our entire catalog through April 7th.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Subscribe column -->
+    <div class="nl-subscribe">
+      <div class="nl-title">JOIN THE<br>GUILD</div>
+      <p class="nl-sub">Get devlogs, early access drops, and exclusive deals delivered straight to your inbox. No spam. Ever.</p>
+      <div class="nl-perks">
+        <div class="nl-perk">▶ Early access to new releases</div>
+        <div class="nl-perk">▶ Exclusive behind-the-scenes art</div>
+        <div class="nl-perk">▶ Members-only discount codes</div>
+        <div class="nl-perk">▶ Monthly devlog roundup</div>
+      </div>
+      <div class="nl-form">
+        <input class="nl-input" type="email" placeholder="your@email.com" id="nl-email" />
+        <button class="nl-submit" id="nl-submit-btn">SUBSCRIBE</button>
+      </div>
+      <p class="nl-fine">Join 14,200+ members. Unsubscribe anytime.</p>
+      <p id="nl-success" class="nl-success" style="display:none">✔ YOU'RE IN THE GUILD! Check your inbox.</p>
+    </div>
+
+  </div>
+</section>
+
+<footer>
+  <div class="footer-logo">PIXEL<span>VAULT</span></div>
+  <div class="footer-links">
+    <a href="https://twitter.com" target="_blank" rel="noopener noreferrer">Twitter</a>
+    <a href="https://discord.com" target="_blank" rel="noopener noreferrer">Discord</a>
+    <a href="https://itch.io" target="_blank" rel="noopener noreferrer">Itch.io</a>
+    <a href="https://store.steampowered.com" target="_blank" rel="noopener noreferrer">Steam</a>
+  </div>
+  <div class="footer-copy">© 2026 PixelVault Studio. Made with ♥ & too much coffee.</div>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>
